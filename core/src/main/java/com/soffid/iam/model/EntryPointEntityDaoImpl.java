@@ -240,6 +240,8 @@ public class EntryPointEntityDaoImpl extends
 				throw new RuntimeException ("Information system not found: "+source.getSystem());
 			target.setInformationSystem( d );
 		}
+		
+		target.setXmlEntryPoint(source.getXmlAccessTree());
 	}
 
 }

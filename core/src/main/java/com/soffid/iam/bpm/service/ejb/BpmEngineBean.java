@@ -1811,6 +1811,33 @@ public class BpmEngineBean extends org.springframework.ejb.support.AbstractState
 		}
 	}
 	/**
+	 * @see com.soffid.iam.bpm.service.BpmEngine#java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart)
+	 */
+	@jakarta.annotation.security.PermitAll
+	public java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(
+		final java.util.Date yesterdayStart, 
+		final java.util.Date yesterdayEnd, 
+		final java.util.Date threeMonthsAgoStart)
+		throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException
+	{
+		com.soffid.iam.PrincipalStore.set(super.getSessionContext().getCallerPrincipal());
+		try
+		{
+			return this.bpmEngine.getWorkflowTelemetrySummary(yesterdayStart, yesterdayEnd, threeMonthsAgoStart); 
+		}
+		catch (Exception exception)
+		{
+			final Throwable cause = getRootCause(exception);
+			if (cause instanceof com.soffid.iam.exception.InternalErrorException)
+				throw (com.soffid.iam.exception.InternalErrorException) cause;
+			if (cause instanceof com.soffid.iam.exception.InternalErrorException)
+				throw (com.soffid.iam.exception.InternalErrorException) cause;
+			if (exception instanceof RuntimeException)
+				throw (RuntimeException)exception;
+			throw new jakarta.ejb.EJBException (exception);
+		}
+	}
+	/**
 	 * @see com.soffid.iam.bpm.service.BpmEngine#org.jbpm.JbpmConfiguration getJBpmConfiguration()
 	 */
 	@jakarta.annotation.security.PermitAll

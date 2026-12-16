@@ -28,6 +28,53 @@ public abstract class ScheduledTaskLogEntityDaoBase
 
 
 	/**
+	 * Operation getDailyTaskSummary
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary> getDailyTaskSummary(
+	    java.util.Date start, 
+	    java.util.Date end)
+	
+	{
+		return getDailyTaskSummary((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			, start, end);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary> getDailyTaskSummary(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	
+	{
+		return getDailyTaskSummary("- CUSTOM -",
+			criteria, start, end);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary> getDailyTaskSummary(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("start", start, org.hibernate.Hibernate.TIMESTAMP);
+			queryObject.setParameter("end", end, org.hibernate.Hibernate.TIMESTAMP);
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.List results = queryObject.list();
+			return (java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary>) results;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
 	 *  Copy data to {@link com.soffid.iam.sync.api.ScheduledTaskLog} object 
 	 */
 	public void toScheduledTaskLog(com.soffid.iam.sync.model.ScheduledTaskLogEntity source, com.soffid.iam.sync.api.ScheduledTaskLog target) {

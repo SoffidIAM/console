@@ -180,6 +180,10 @@
        {"name":"finished","type":"boolean","required": true}    ]},
     {"name":"getUIClassesForTask", "return":"java.util.Map", "arguments":[
        {"name":"def","type":"com.soffid.iam.bpm.api.ProcessDefinition","required": true}    ]},
+    {"name":"getWorkflowTelemetrySummary", "return":"java.util.Map<java.lang.String,java.lang.Object>", "arguments":[
+       {"name":"yesterdayStart","type":"java.util.Date","required": true},
+       {"name":"yesterdayEnd","type":"java.util.Date","required": true},
+       {"name":"threeMonthsAgoStart","type":"java.util.Date","required": true}    ]},
     {"name":"getJBpmConfiguration", "return":"org.jbpm.JbpmConfiguration", "arguments":[
     ]},
     {"name":"getContext", "return":"org.jbpm.JbpmContext", "arguments":[

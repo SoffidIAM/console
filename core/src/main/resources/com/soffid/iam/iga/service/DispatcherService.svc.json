@@ -22,7 +22,8 @@
     {"name":"isUserAllowed", "return":"boolean", "arguments":[
        {"name":"dispatcher","type":"com.soffid.iam.iga.api.System","required": true},
        {"name":"user","type":"java.lang.String","required": true},
-       {"name":"permissions","type":"java.util.Collection<com.soffid.iam.iga.api.RoleGrant>","required": true}    ]},
+       {"name":"permissions","type":"java.util.Collection<com.soffid.iam.iga.api.RoleGrant>","required":false},
+       {"name":"enabledAccountIds","type":"java.util.List<java.lang.Long>","required":false}    ]},
     {"name":"applyConfigurationAsync", "return":"com.soffid.iam.base.api.AsyncProcessTracker", "arguments":[
        {"name":"dispatcher","type":"com.soffid.iam.iga.api.System","required": true}    ]},
     {"name":"queryProcessStatus", "comments":"Query the apply process status", "return":"com.soffid.iam.base.api.AsyncProcessTracker", "arguments":[

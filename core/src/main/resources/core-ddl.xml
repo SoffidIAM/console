@@ -1093,6 +1093,29 @@
 		<foreignColumn name='TEN_ID'/>
 	</foreignKey>
 
+	<!-- com.soffid.iam.base.model.DailyReportEntity -->
+
+	<table name='SC_DAIREP'>
+		<column name='DRE_ID' type='BIGINT' notNull='true' primaryKey='true' autoIncrement='false'/>
+		<column name='DRE_DAY' type='VARCHAR' length='10' notNull='true'/>
+		<column name='DRE_REPORT' type='CLOB' length='64000' notNull='true'/>
+		<column name='DRE_TEN_ID' type='BIGINT' notNull='true'/>
+		<column name='DRE_CREDAT' type='DATE' notNull='false'/>
+		<column name='DRE_CREUSE' type='VARCHAR' length='256' notNull='false'/>
+		<column name='DRE_UPDDAT' type='DATE' notNull='false'/>
+		<column name='DRE_UPDUSE' type='VARCHAR' length='256' notNull='false'/>
+		<column name='DRE_DELDAT' type='DATE' notNull='false'/>
+		<column name='DRE_DELUSE' type='VARCHAR' length='256' notNull='false'/>
+	</table>
+	<foreignKey name='SC_DAIREP_FK_DRE_TEN_ID' table='SC_DAIREP' foreignTable='SC_TENANT'> 
+		<column name='DRE_TEN_ID'/>
+		<foreignColumn name='TEN_ID'/>
+	</foreignKey>
+	<index name='SC_DAIREP_UK' table='SC_DAIREP' unique='true'>
+		<column name='DRE_TEN_ID'/>
+		<column name='DRE_DAY'/>
+	</index>
+
 	<!-- com.soffid.iam.base.model.DefaultAttributeMappingEntity -->
 
 	<table name='SC_DEATMA'>

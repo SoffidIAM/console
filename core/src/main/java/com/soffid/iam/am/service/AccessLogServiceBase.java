@@ -143,9 +143,6 @@ public abstract class AccessLogServiceBase
 		if (registre == null) {
 			throw new IllegalArgumentException("com.soffid.iam.am.api.AccessLog com.soffid.iam.am.service.AccessLogService.create(com.soffid.iam.am.api.AccessLog registre) - registre cannot be null");
 		}
-		if (registre.getId() == null ) {
-			throw new IllegalArgumentException("com.soffid.iam.am.api.AccessLog com.soffid.iam.am.service.AccessLogService.create(com.soffid.iam.am.api.AccessLog registre) - registre.id cannot be null");
-		}
 		Object[] __r = (Object[]) java.security.AccessController.doPrivileged(new java.security.PrivilegedAction<Object>() {
 			public Object run() {
 				try {

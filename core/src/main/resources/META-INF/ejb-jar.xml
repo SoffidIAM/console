@@ -222,6 +222,20 @@
 		<session>
 			<description>
 				<![CDATA[
+				
+				]]>
+			</description>
+			<ejb-name>MonitoringReportService</ejb-name>
+			<business-local>com.soffid.iam.base.service.ejb.MonitoringReportService</business-local>
+			<ejb-class>com.soffid.iam.base.service.ejb.MonitoringReportServiceBean</ejb-class>
+			<session-type>Stateless</session-type>
+		   
+			<transaction-type>Container</transaction-type>
+		</session>
+
+		<session>
+			<description>
+				<![CDATA[
 				Manages user preferences
 				]]>
 			</description>
@@ -4103,6 +4117,28 @@
 		</method-permission>
 
 		<method-permission>
+			<description><![CDATA[java.lang.String buildGeminiJsonPayload() security constraint]]></description>
+			<role-name>*</role-name>
+			<method>
+				<description><![CDATA[]]></description>
+				<ejb-name>MonitoringReportService</ejb-name>
+				<method-intf>Local</method-intf>
+				<method-name>buildGeminiJsonPayload</method-name>
+			</method>
+		</method-permission>
+
+		<method-permission>
+			<description><![CDATA[java.lang.String getDailyMonitoringReport() security constraint]]></description>
+			<role-name>*</role-name>
+			<method>
+				<description><![CDATA[]]></description>
+				<ejb-name>MonitoringReportService</ejb-name>
+				<method-intf>Local</method-intf>
+				<method-name>getDailyMonitoringReport</method-name>
+			</method>
+		</method-permission>
+
+		<method-permission>
 			<description><![CDATA[java.lang.String findMyPreference(java.lang.String name) security constraint]]></description>
 			<role-name>*</role-name>
 			<method>
@@ -5972,6 +6008,22 @@
 				<method-name>getUIClassesForTask</method-name>
 				<method-params>
 					<method-param>com.soffid.iam.bpm.api.ProcessDefinition</method-param>
+				</method-params>
+			</method>
+		</method-permission>
+
+		<method-permission>
+			<description><![CDATA[java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart) security constraint]]></description>
+			<role-name>*</role-name>
+			<method>
+				<description><![CDATA[]]></description>
+				<ejb-name>BpmEngine</ejb-name>
+				<method-intf>Local</method-intf>
+				<method-name>getWorkflowTelemetrySummary</method-name>
+				<method-params>
+					<method-param>java.util.Date</method-param>
+					<method-param>java.util.Date</method-param>
+					<method-param>java.util.Date</method-param>
 				</method-params>
 			</method>
 		</method-permission>
@@ -16721,6 +16773,26 @@
 
 		<container-transaction>
 			<method>
+				<ejb-name>MonitoringReportService</ejb-name>
+				<method-name>buildGeminiJsonPayload</method-name>
+				<method-params>
+				</method-params>
+			</method>
+			<trans-attribute>Supports</trans-attribute>
+		</container-transaction>
+
+		<container-transaction>
+			<method>
+				<ejb-name>MonitoringReportService</ejb-name>
+				<method-name>getDailyMonitoringReport</method-name>
+				<method-params>
+				</method-params>
+			</method>
+			<trans-attribute>Supports</trans-attribute>
+		</container-transaction>
+
+		<container-transaction>
+			<method>
 				<ejb-name>PreferencesService</ejb-name>
 				<method-name>findMyPreference</method-name>
 				<method-params>
@@ -16927,6 +16999,16 @@
 					<method-param>java.util.Date</method-param>
 					<method-param>java.util.Date</method-param>
 					<method-param>int</method-param>
+				</method-params>
+			</method>
+			<trans-attribute>Supports</trans-attribute>
+		</container-transaction>
+
+		<container-transaction>
+			<method>
+				<ejb-name>StatsService</ejb-name>
+				<method-name>consolidateDailyStats</method-name>
+				<method-params>
 				</method-params>
 			</method>
 			<trans-attribute>Supports</trans-attribute>
@@ -18675,6 +18757,19 @@
 		<container-transaction>
 			<method>
 				<ejb-name>BpmEngine</ejb-name>
+				<method-name>getWorkflowTelemetrySummary</method-name>
+				<method-params>
+					<method-param>java.util.Date</method-param>
+					<method-param>java.util.Date</method-param>
+					<method-param>java.util.Date</method-param>
+				</method-params>
+			</method>
+			<trans-attribute>Supports</trans-attribute>
+		</container-transaction>
+
+		<container-transaction>
+			<method>
+				<ejb-name>BpmEngine</ejb-name>
 				<method-name>getJBpmConfiguration</method-name>
 				<method-params>
 				</method-params>
@@ -20268,6 +20363,7 @@
 					<method-param>com.soffid.iam.iga.api.MetaSystem</method-param>
 					<method-param>java.lang.String</method-param>
 					<method-param>java.util.Collection</method-param>
+					<method-param>java.util.List</method-param>
 				</method-params>
 			</method>
 			<trans-attribute>Supports</trans-attribute>

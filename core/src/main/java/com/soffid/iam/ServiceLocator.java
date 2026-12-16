@@ -273,6 +273,15 @@ public class ServiceLocator
 	}
 
 	/**
+	 * Gets an instance of {@link com.soffid.iam.base.service.MonitoringReportService}.
+	 */
+	public final com.soffid.iam.base.service.MonitoringReportService getMonitoringReportService()
+	{
+		return (com.soffid.iam.base.service.MonitoringReportService)
+			getContext().getBean("com.soffid.iam.base.service.MonitoringReportService");
+	}
+
+	/**
 	 * Gets an instance of {@link com.soffid.iam.base.service.PreferencesService}.
 	 */
 	public final com.soffid.iam.base.service.PreferencesService getPreferencesService()

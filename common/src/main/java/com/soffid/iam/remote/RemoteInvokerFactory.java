@@ -18,6 +18,8 @@ import java.util.Locale;
 
 import javax.net.ssl.HttpsURLConnection;
 
+import org.apache.commons.logging.LogFactory;
+
 import com.soffid.iam.lang.MessageFactory;
 import com.soffid.iam.ssl.ConnectionFactory;
 import com.soffid.iam.ssl.HttpInvokerHandler;
@@ -57,60 +59,71 @@ public class RemoteInvokerFactory {
         	return AccessController.doPrivileged(new PrivilegedExceptionAction<Object>() {
 				@Override
 				public Object run() throws Exception {
-					HttpURLConnection c;
-		            c = ConnectionFactory.getConnection(url);
-		            if (connectionTimeout > 0)
-		            	c.setConnectTimeout(connectionTimeout);
-		            if (readTimeout > 0)
-		            	c.setReadTimeout(readTimeout);
-
-		            c.setDoInput(true);
-		            c.setDoOutput(false);
-		            c.setAllowUserInteraction(false);
-		            if (authToken != null) {
-		                String seu = "-seu-"+tenantName+":"+authToken; //$NON-NLS-1$
-		                byte bytes[] = seu.getBytes("UTF-8"); //$NON-NLS-1$
-		                String tag = "Basic "+ Base64.encodeBytes(bytes, 0, bytes.length, Base64.DONT_BREAK_LINES); //$NON-NLS-1$
-		                c.addRequestProperty("Authorization", tag); //$NON-NLS-1$
-		            }
-		            Locale locale = MessageFactory.getLocale();
-		            if (locale != null)
-		            	c.addRequestProperty("Accept-Language", locale.toString());
-		            try {
-		            	c.connect();
-		            } catch (IOException e) {
-		            	try {
-		            		ConnectionFactory.reloadKeys();
-		            	} catch (Exception e2) {}
-		            	throw e;
-		            }
-		            
-		            // Consumir el stream
-		            InputStream in = c.getInputStream();
-		            while (in.read() >= 0);
-		            
-		            String classes = c.getHeaderField("Classes"); //$NON-NLS-1$
-		            if (classes == null)
-		                throw new IOException("Invalid response from " + url); //$NON-NLS-1$
-		            String[] split = classes.split("[, ]+"); //$NON-NLS-1$
-		            Class[] interfaces = new Class[split.length + 1];
-		            for (int i = 0; i < split.length; i++) {
-		            	try {
-			                interfaces[i] = Class.forName(split[i], false, 
-			                		RemoteInvokerFactory.class.getClassLoader());
-		            	} catch (ClassNotFoundException e) {
-			                interfaces[i] = Class.forName(split[i], false, 
-			                		Thread.currentThread().getContextClassLoader());
-		            	}
-		            }
-		            interfaces[split.length] = RemoteTimeout.class;
-		            HttpInvokerHandler invoker = new HttpInvokerHandler(url, tenantName, authToken);
-		            invoker.setHeadersFactory(headersFactory);
-		            invoker.setConnectionTimeout(connectionTimeout);
-		            invoker.setReadTimeout(readTimeout);
-		            
-					return Proxy.newProxyInstance(RemoteInvokerFactory.class.getClassLoader(),
-		                    interfaces, invoker);
+					int attempt = 0;
+					do {
+						HttpURLConnection c;
+			            c = ConnectionFactory.getConnection(url);
+			            if (connectionTimeout > 0)
+			            	c.setConnectTimeout(connectionTimeout);
+			            if (readTimeout > 0)
+			            	c.setReadTimeout(readTimeout);
+	
+			            c.setDoInput(true);
+			            c.setDoOutput(false);
+			            c.setAllowUserInteraction(false);
+			            if (authToken != null) {
+			                String seu = "-seu-"+tenantName+":"+authToken; //$NON-NLS-1$
+			                byte bytes[] = seu.getBytes("UTF-8"); //$NON-NLS-1$
+			                String tag = "Basic "+ Base64.encodeBytes(bytes, 0, bytes.length, Base64.DONT_BREAK_LINES); //$NON-NLS-1$
+			                c.addRequestProperty("Authorization", tag); //$NON-NLS-1$
+			            }
+			            Locale locale = MessageFactory.getLocale();
+			            if (locale != null)
+			            	c.addRequestProperty("Accept-Language", locale.toString());
+			            try {
+			            	c.connect();
+			            } catch (IOException e) {
+			            	try {
+			            		ConnectionFactory.reloadKeys();
+			            	} catch (Exception e2) {}
+			            	LogFactory.getLog(getClass())
+			            		.warn("Error connecting to "+url, e);
+			            	if (attempt < 3) {
+			            		Thread.sleep(1000);
+			            		attempt ++;
+			            		continue;
+			            	}
+			            	else
+			            		throw e;
+			            }
+			            
+			            // Consumir el stream
+			            InputStream in = c.getInputStream();
+			            while (in.read() >= 0);
+			            
+			            String classes = c.getHeaderField("Classes"); //$NON-NLS-1$
+			            if (classes == null)
+			                throw new IOException("Invalid response from " + url); //$NON-NLS-1$
+			            String[] split = classes.split("[, ]+"); //$NON-NLS-1$
+			            Class[] interfaces = new Class[split.length + 1];
+			            for (int i = 0; i < split.length; i++) {
+			            	try {
+				                interfaces[i] = Class.forName(split[i], false, 
+				                		RemoteInvokerFactory.class.getClassLoader());
+			            	} catch (ClassNotFoundException e) {
+				                interfaces[i] = Class.forName(split[i], false, 
+				                		Thread.currentThread().getContextClassLoader());
+			            	}
+			            }
+			            interfaces[split.length] = RemoteTimeout.class;
+			            HttpInvokerHandler invoker = new HttpInvokerHandler(url, tenantName, authToken);
+			            invoker.setHeadersFactory(headersFactory);
+			            invoker.setConnectionTimeout(connectionTimeout);
+			            invoker.setReadTimeout(readTimeout);
+			            
+						return Proxy.newProxyInstance(RemoteInvokerFactory.class.getClassLoader(),
+			                    interfaces, invoker);
+					} while (true);
 				}
 			});
         } catch (PrivilegedActionException e) {

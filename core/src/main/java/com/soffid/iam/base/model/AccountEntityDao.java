@@ -82,6 +82,34 @@ public interface AccountEntityDao
 	public com.soffid.iam.base.model.AccountEntity findByNameAndSystemDeleted(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.String name, java.lang.String dispatcher)
 	;
 	/**
+	 * Operation countAccountsCreatedBetween
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.lang.Long countAccountsCreatedBetween(
+		java.util.Date start, 
+		java.util.Date end)  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countAccountsCreatedBetween(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	;
+	/**
+	 * Operation countAccountsWithExpiredPassword
+	 * @param date
+	 * @return
+	**/
+	public java.lang.Long countAccountsWithExpiredPassword(
+		java.util.Date date)  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countAccountsWithExpiredPassword(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date date)
+	;
+	/**
 	 * Operation getHPAccounts
 	 * @return
 	**/
@@ -148,6 +176,17 @@ public interface AccountEntityDao
 	 * CriteriaSearchConfiguration finder
 	 */
 	public java.util.Collection<com.soffid.iam.base.model.AccountEntity> findByText(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.String text)
+	;
+	/**
+	 * Operation countAccountsByStatus
+	 * @return
+	**/
+	public java.util.List<java.lang.Object[]> countAccountsByStatus()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.util.List<java.lang.Object[]> countAccountsByStatus(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
 	;
 	/**
 	 * Operation findAcountNames

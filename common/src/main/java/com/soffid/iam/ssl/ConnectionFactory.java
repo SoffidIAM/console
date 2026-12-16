@@ -57,31 +57,37 @@ public class ConnectionFactory {
 
     }
 
+    static boolean loading = false;
     private static void init(boolean reloadKeys) throws KeyManagementException, UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException, CertificateException, FileNotFoundException, IOException {
         File file = SeyconKeyStore.getKeyStoreFile();
         KeyStore ks = SeyconKeyStore.loadKeyStore(file);
 
-        if (loader != null) {
-        	synchronized (loader) {
-                ks = SeyconKeyStore.loadKeyStore(file);
-	        	List<X509Certificate> certs = loader.loadCerts(ks);
-	        	if (certs != null && anyChange (certs, ks)) {
-	    			for (Enumeration<String> e =  ks.aliases(); e.hasMoreElements();) {
-	    				String alias = e.nextElement();
-	    				if (alias.startsWith("trusted-")) {
-	    					ks.deleteEntry(alias);
-	    				}
-	    			}
-	    			int i = 0;
-	    			for (X509Certificate trustedCert: certs) {
-	    				ks.setCertificateEntry("trusted-"+i, trustedCert);
-	    				i ++;
-	    			}
-	    			if (file != null) {
-	    				Password password = SeyconKeyStore.getKeyStorePassword();
-	    				SeyconKeyStore.saveKeyStore(ks, file, reloadKeys);
-	    			}
+        if (loader != null && ! loading) {
+        	try {
+	        	loading = true;
+	        	synchronized (loader) {
+	                ks = SeyconKeyStore.loadKeyStore(file);
+		        	List<X509Certificate> certs = loader.loadCerts(ks);
+		        	if (certs != null && anyChange (certs, ks)) {
+		    			for (Enumeration<String> e =  ks.aliases(); e.hasMoreElements();) {
+		    				String alias = e.nextElement();
+		    				if (alias.startsWith("trusted-")) {
+		    					ks.deleteEntry(alias);
+		    				}
+		    			}
+		    			int i = 0;
+		    			for (X509Certificate trustedCert: certs) {
+		    				ks.setCertificateEntry("trusted-"+i, trustedCert);
+		    				i ++;
+		    			}
+		    			if (file != null) {
+		    				Password password = SeyconKeyStore.getKeyStorePassword();
+		    				SeyconKeyStore.saveKeyStore(ks, file, reloadKeys);
+		    			}
+		        	}
 	        	}
+        	} finally {
+        		loading = false;
         	}
         }
         for (Enumeration<String> e = ks.aliases(); e.hasMoreElements(); ) {

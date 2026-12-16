@@ -119,6 +119,39 @@ public interface UserEntityDao
 	public com.soffid.iam.base.model.UserEntity findUserByDataValue(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.String dataType, java.lang.String value)
 	;
 	/**
+	 * Operation countByActive
+	 * @return
+	**/
+	public java.lang.Long countByActive()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countByActive(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
+	 * Operation countByDeleted
+	 * @return
+	**/
+	public java.lang.Long countByDeleted()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countByDeleted(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
+	 * Operation countByDisabled
+	 * @return
+	**/
+	public java.lang.Long countByDisabled()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countByDisabled(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
 	 * Operation countByGrupPrimari
 	 * @param primaryGroupName
 	 * @return

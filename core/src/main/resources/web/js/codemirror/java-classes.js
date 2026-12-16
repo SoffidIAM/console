@@ -965,6 +965,18 @@ CodeMirrorJavaTypes["com.soffid.iam.base.api.CredentialTypeEnum"]={
 	"CT_SSHKEY":"java.lang.String",
 	"CT_KUBERNETES":"java.lang.String"
 };
+CodeMirrorJavaTypes["com.soffid.iam.base.api.DailyReport"]={
+	"id":"java.lang.Long",
+	"date":"java.lang.String",
+	"report":"java.lang.String",
+	"tenant":"com.soffid.iam.base.api.Tenant",
+	"createdOn":"java.util.Date",
+	"createdBy":"java.lang.String",
+	"updatedOn":"java.util.Date",
+	"updatedBy":"java.lang.String",
+	"deletedOn":"java.util.Date",
+	"deletedBy":"java.lang.String"
+};
 CodeMirrorJavaTypes["com.soffid.iam.base.api.DataType"]={
 	"name":"java.lang.String",
 	"order":"java.lang.Long",
@@ -1245,6 +1257,9 @@ CodeMirrorJavaTypes["com.soffid.iam.base.model.DadaUsuariValueIndex"]={
 CodeMirrorJavaTypes["com.soffid.iam.base.model.LucenIndexUniqueKey"]={
 
 };
+CodeMirrorJavaTypes["com.soffid.iam.base.model.DailyReportEntityUk"]={
+
+};
 CodeMirrorJavaTypes["com.soffid.iam.base.model.Parameter"]={
 	"name":"java.lang.String",
 	"value":"java.lang.Object"
@@ -1400,6 +1415,10 @@ CodeMirrorJavaTypes["com.soffid.iam.base.service.LicenseService"]={
 	"findEnabledProducts":"java.util.List<java.lang.String>",
 	"installLicense":"void"
 };
+CodeMirrorJavaTypes["com.soffid.iam.base.service.MonitoringReportService"]={
+	"buildGeminiJsonPayload":"java.lang.String",
+	"getDailyMonitoringReport":"java.lang.String"
+};
 CodeMirrorJavaTypes["com.soffid.iam.base.service.PreferencesService"]={
 	"findMyPreference":"java.lang.String",
 	"findUserPreferences":"java.util.Map<java.lang.String,java.lang.String>",
@@ -1425,6 +1444,7 @@ CodeMirrorJavaTypes["com.soffid.iam.base.service.ServerPluginService"]={
 };
 CodeMirrorJavaTypes["com.soffid.iam.base.service.StatsService"]={
 	"findStats":"com.soffid.iam.base.api.Stats",
+	"consolidateDailyStats":"void",
 	"purge":"void",
 	"updateStats":"void"
 };
@@ -1728,6 +1748,7 @@ CodeMirrorJavaTypes["com.soffid.iam.bpm.service.BpmEngine"]={
 	"getPendingTasks":"java.util.List<com.soffid.iam.bpm.api.TaskInstance>",
 	"searchProcessInstances":"java.util.List<com.soffid.iam.bpm.api.ProcessInstance>",
 	"getUIClassesForTask":"java.util.Map",
+	"getWorkflowTelemetrySummary":"java.util.Map<java.lang.String,java.lang.Object>",
 	"getJBpmConfiguration":"org.jbpm.JbpmConfiguration",
 	"getContext":"org.jbpm.JbpmContext",
 	"endDeployParDefinitionTransfer":"void",
@@ -4077,6 +4098,20 @@ CodeMirrorJavaTypes["com.soffid.iam.sync.api.Task"]={
 CodeMirrorJavaTypes["com.soffid.iam.sync.api.Secret"]={
 	"name":"java.lang.String",
 	"value":"com.soffid.iam.am.api.Password"
+};
+CodeMirrorJavaTypes["com.soffid.iam.sync.api.TaskExecutionSummary"]={
+	"getAverageDurationSeconds":"double",
+	"getTaskName":"java.lang.String",
+	"getTotalErrors":"long",
+	"getTotalExecutions":"long",
+	"setAverageDurationSeconds":"void",
+	"setTaskName":"void",
+	"setTotalErrors":"void",
+	"setTotalExecutions":"void",
+	"taskName":"java.lang.String",
+	"totalExecutions":"long",
+	"totalErrors":"long",
+	"averageDurationSeconds":"double"
 };
 CodeMirrorJavaTypes["com.soffid.iam.sync.engine.ChangePasswordNotification"]={
 
@@ -7388,6 +7423,9 @@ CodeMirrorJavaTypes["com.soffid.zkdb.api.PagedResult<com.soffid.iam.sync.api.Syn
 	"finished":"boolean",
 	"exception":"java.lang.Exception"
 };
+CodeMirrorJavaTypes["double"]={
+
+};
 CodeMirrorJavaTypes["float"]={
 
 };
@@ -8888,6 +8926,10 @@ CodeMirrorJavaTypes["java.util.List<com.soffid.iam.sync.api.Secret>"]={
 	"size": "int",
 	"get": "com.soffid.iam.sync.api.Secret"
 };
+CodeMirrorJavaTypes["java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary>"]={
+	"size": "int",
+	"get": "com.soffid.iam.sync.api.TaskExecutionSummary"
+};
 CodeMirrorJavaTypes["java.util.List<com.soffid.iam.sync.model.ServerInstanceEntity>"]={
 	"size": "int",
 	"get": "com.soffid.iam.sync.model.ServerInstanceEntity"
@@ -9167,6 +9209,7 @@ CodeMirrorJavaTypes["es.caib.seycon.ng.ServiceLocator"]={
 	"getConfigurationService":"com.soffid.iam.base.service.ConfigurationService",
 	"getGenAIProviderService":"com.soffid.iam.base.service.GenAIProviderService",
 	"getLicenseService":"com.soffid.iam.base.service.LicenseService",
+	"getMonitoringReportService":"com.soffid.iam.base.service.MonitoringReportService",
 	"getPreferencesService":"com.soffid.iam.base.service.PreferencesService",
 	"getRecycleBeanService":"com.soffid.iam.base.service.RecycleBeanService",
 	"getServerPluginService":"com.soffid.iam.base.service.ServerPluginService",
@@ -9257,6 +9300,7 @@ CodeMirrorJavaTypes["com.soffid.iam.ServiceLocator"]={
 	"getConfigurationService":"com.soffid.iam.base.service.ConfigurationService",
 	"getGenAIProviderService":"com.soffid.iam.base.service.GenAIProviderService",
 	"getLicenseService":"com.soffid.iam.base.service.LicenseService",
+	"getMonitoringReportService":"com.soffid.iam.base.service.MonitoringReportService",
 	"getPreferencesService":"com.soffid.iam.base.service.PreferencesService",
 	"getRecycleBeanService":"com.soffid.iam.base.service.RecycleBeanService",
 	"getServerPluginService":"com.soffid.iam.base.service.ServerPluginService",
@@ -9338,6 +9382,7 @@ CodeMirrorJavaPackages[""]=[
 	"E",
 	"org",
 	"byte",
+	"double",
 	"roles",
 	"float",
 	"int",
@@ -9451,18 +9496,19 @@ CodeMirrorJavaPackages["com.soffid.iam.service.impl"]=[
 	"OTPHandler"];
 CodeMirrorJavaPackages["com.soffid.iam.base.service"]=[
 
-	"TenantService",
-	"AuthorizationService",
 	"StatsService",
 	"UserService",
 	"GenAIProviderService",
-	"LicenseService",
 	"RecycleBeanService",
+	"AdditionalDataService",
+	"PreferencesService",
+	"TenantService",
+	"AuthorizationService",
+	"LicenseService",
 	"ServerPluginService",
 	"ConfigurationService",
 	"AccountService",
-	"AdditionalDataService",
-	"PreferencesService"];
+	"MonitoringReportService"];
 CodeMirrorJavaPackages["java.util.Vector<com.soffid.iam"]=[
 
 	"am",
@@ -9648,6 +9694,7 @@ CodeMirrorJavaPackages["com.soffid.iam.sync.api"]=[
 	"Secret",
 	"ScheduledTaskLog",
 	"ScheduledTaskHandler",
+	"TaskExecutionSummary",
 	"AuthoritativeChange",
 	"SyncServerInfo"];
 CodeMirrorJavaPackages["org.jbpm"]=[
@@ -9671,6 +9718,7 @@ CodeMirrorJavaPackages["com.soffid.iam.base.model"]=[
 	"LucenIndexUniqueKey",
 	"AutoritzacioRolIndex",
 	"DadaUsuariValueIndex",
+	"DailyReportEntityUk",
 	"UsuariNomCurtIndex",
 	"DadaUsuariIndex",
 	"TenantEntityUK",
@@ -10308,6 +10356,7 @@ CodeMirrorJavaPackages["com.soffid.iam.base.api"]=[
 	"AuthorizationRole",
 	"AgentDescriptor",
 	"AccountAccessLevelEnum",
+	"DailyReport",
 	"ServerPlugin",
 	"AgentProperty",
 	"AgentStatusInfo",

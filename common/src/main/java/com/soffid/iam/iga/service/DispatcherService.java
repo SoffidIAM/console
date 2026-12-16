@@ -93,12 +93,14 @@ public interface DispatcherService {
 	 * @param dispatcher 
 	 * @param user 
 	 * @param permissions 
+	 * @param enabledAccountIds 
 	 * @return 
 	 */
 	boolean isUserAllowed(
 		final com.soffid.iam.iga.api.System dispatcher, 
 		final java.lang.String user, 
-		final java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions)
+		final java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, 
+		final java.util.List<java.lang.Long> enabledAccountIds)
 			throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
 
 	/**

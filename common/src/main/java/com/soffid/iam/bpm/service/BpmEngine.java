@@ -755,6 +755,20 @@ public interface BpmEngine {
 			throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException, java.sql.SQLException, java.io.IOException;
 
 	/**
+	 * Operation getWorkflowTelemetrySummary
+
+	 * @param yesterdayStart 
+	 * @param yesterdayEnd 
+	 * @param threeMonthsAgoStart 
+	 * @return 
+	 */
+	java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(
+		final java.util.Date yesterdayStart, 
+		final java.util.Date yesterdayEnd, 
+		final java.util.Date threeMonthsAgoStart)
+			throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
+
+	/**
 	 * Operation getJBpmConfiguration
 
 	 * @return 

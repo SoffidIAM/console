@@ -56,6 +56,7 @@
 				<value>com/soffid/iam/base/model/AuthorizationEntity.hbm.xml</value>
 				<value>com/soffid/iam/base/model/BlobConfigurationEntity.hbm.xml</value>
 				<value>com/soffid/iam/base/model/ConfigEntity.hbm.xml</value>
+				<value>com/soffid/iam/base/model/DailyReportEntity.hbm.xml</value>
 				<value>com/soffid/iam/base/model/DefaultAttributeMappingEntity.hbm.xml</value>
 				<value>com/soffid/iam/base/model/DefaultObjectMappingEntity.hbm.xml</value>
 				<value>com/soffid/iam/base/model/DefaultObjectMappingPropertyEntity.hbm.xml</value>
@@ -1136,6 +1137,26 @@
 				<value>hibernateInterceptor</value>
 				<value>daoInterceptor-*</value>
 				<value>com.soffid.iam.base.model.ConfigEntityInterceptor-*</value>
+			</list>
+		</property>
+	</bean>
+
+	<!-- DailyReportEntity Entity Proxy with inner DailyReportEntity Entity implementation -->
+	<bean id="com.soffid.iam.base.model.DailyReportEntity" class="org.springframework.aop.framework.ProxyFactoryBean">
+		<property name="target">
+			<bean class="com.soffid.iam.base.model.DailyReportEntityDaoImpl">
+				<property name="sessionFactory"><ref bean="sessionFactory"/></property>
+				<lookup-method name="getTenantEntityDao" bean="com.soffid.iam.base.model.TenantEntity"/>
+			</bean>
+		</property>
+		<property name="proxyInterfaces">
+			<value>com.soffid.iam.base.model.DailyReportEntityDao</value>
+		</property>
+		<property name="interceptorNames">
+			<list>
+				<value>hibernateInterceptor</value>
+				<value>daoInterceptor-*</value>
+				<value>com.soffid.iam.base.model.DailyReportEntityInterceptor-*</value>
 			</list>
 		</property>
 	</bean>
@@ -4183,6 +4204,37 @@
 
 	</bean>
 
+	<!-- com.soffid.iam.base.service.MonitoringReportService Service Proxy with inner MonitoringReportService Service Implementation -->
+	<bean id="com.soffid.iam.base.service.MonitoringReportService" class="org.springframework.aop.framework.ProxyFactoryBean">
+		<property name="target">
+			<bean class="com.soffid.iam.base.service.MonitoringReportServiceImpl">
+				<property name="accountEntityDao"><ref bean="com.soffid.iam.base.model.AccountEntity"/></property>
+				<property name="auditEntityDao"><ref bean="com.soffid.iam.rc.model.AuditEntity"/></property>
+				<lookup-method name="getBpmEngine" bean="com.soffid.iam.bpm.service.BpmEngine"/>
+				<property name="dailyReportEntityDao"><ref bean="com.soffid.iam.base.model.DailyReportEntity"/></property>
+				<property name="scheduledTaskEntityDao"><ref bean="com.soffid.iam.sync.model.ScheduledTaskEntity"/></property>
+				<property name="scheduledTaskLogEntityDao"><ref bean="com.soffid.iam.sync.model.ScheduledTaskLogEntity"/></property>
+				<lookup-method name="getStatsService" bean="com.soffid.iam.base.service.StatsService"/>
+				<lookup-method name="getSyncServerService" bean="com.soffid.iam.sync.service.SyncServerService"/>
+				<property name="systemEntityDao"><ref bean="com.soffid.iam.iga.model.SystemEntity"/></property>
+				<property name="userEntityDao"><ref bean="com.soffid.iam.base.model.UserEntity"/></property>
+			</bean>
+		</property>
+		<property name="proxyInterfaces">
+			<value>com.soffid.iam.base.service.MonitoringReportService</value>
+		</property>
+
+		<property name="interceptorNames">
+			<list>
+				<value>serviceTransactionInterceptor</value>
+				<value>hibernateInterceptor</value>
+				<value>serviceInterceptor-*</value>
+				<value>com.soffid.iam.base.service.MonitoringReportServiceInterceptor-*</value>
+			</list>
+		</property>
+
+	</bean>
+
 	<!-- com.soffid.iam.base.service.PreferencesService Service Proxy with inner PreferencesService Service Implementation -->
 	<bean id="com.soffid.iam.base.service.PreferencesService" class="org.springframework.aop.framework.ProxyFactoryBean">
 		<property name="target">
@@ -4270,11 +4322,17 @@
 			<bean class="com.soffid.iam.base.service.StatsServiceImpl">
 				<property name="accountEntityDao"><ref bean="com.soffid.iam.base.model.AccountEntity"/></property>
 				<lookup-method name="getApplicationService" bean="com.soffid.iam.iga.service.ApplicationService"/>
+				<property name="auditEntityDao"><ref bean="com.soffid.iam.rc.model.AuditEntity"/></property>
 				<property name="authorizationEntityDao"><ref bean="com.soffid.iam.base.model.AuthorizationEntity"/></property>
 				<lookup-method name="getAuthorizationService" bean="com.soffid.iam.base.service.AuthorizationService"/>
 				<property name="jumpServerGroupEntityDao"><ref bean="com.soffid.iam.pam.model.JumpServerGroupEntity"/></property>
 				<lookup-method name="getPamSessionService" bean="com.soffid.iam.pam.service.PamSessionService"/>
+				<property name="scheduledTaskEntityDao"><ref bean="com.soffid.iam.sync.model.ScheduledTaskEntity"/></property>
+				<property name="scheduledTaskLogEntityDao"><ref bean="com.soffid.iam.sync.model.ScheduledTaskLogEntity"/></property>
 				<property name="statsEntityDao"><ref bean="com.soffid.iam.base.model.StatsEntity"/></property>
+				<lookup-method name="getSyncServerService" bean="com.soffid.iam.sync.service.SyncServerService"/>
+				<property name="taskEntityDao"><ref bean="com.soffid.iam.sync.model.TaskEntity"/></property>
+				<property name="userEntityDao"><ref bean="com.soffid.iam.base.model.UserEntity"/></property>
 			</bean>
 		</property>
 		<property name="proxyInterfaces">

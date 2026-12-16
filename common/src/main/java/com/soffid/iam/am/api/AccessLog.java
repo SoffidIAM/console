@@ -195,12 +195,6 @@ public class AccessLog
 		this.deletedBy = deletedBy;
 	}
 
-	public AccessLog(java.lang.Long id)
-	{
-		super();
-		this.id = id;
-	}
-
 	public AccessLog(AccessLog otherBean)
 	{
 		this(otherBean.id, otherBean.sessionId, otherBean.startDate, otherBean.endDate, otherBean.codeAge, otherBean.information, otherBean.userName, otherBean.serverName, otherBean.clientName, otherBean.clientAddress, otherBean.country, otherBean.accessType, otherBean.accessProtocol, otherBean.userFullName, otherBean.jumpServerGroup, otherBean.accountName, otherBean.targetApplication, otherBean.createdOn, otherBean.createdBy, otherBean.updatedOn, otherBean.updatedBy, otherBean.deletedOn, otherBean.deletedBy);

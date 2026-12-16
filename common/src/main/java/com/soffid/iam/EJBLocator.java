@@ -192,6 +192,18 @@ public class EJBLocator
 	}
 
 	/**
+	 * Gets an instance of {@link com.soffid.iam.base.service.ejb.MonitoringReportService}.
+	 */
+	public static com.soffid.iam.base.service.ejb.MonitoringReportService getMonitoringReportService()
+		throws javax.naming.NamingException
+	{
+
+		return (com.soffid.iam.base.service.ejb.MonitoringReportService) 
+			new javax.naming.InitialContext().
+				lookup(com.soffid.iam.base.service.ejb.MonitoringReportServiceHome.JNDI_NAME);
+	}
+
+	/**
 	 * Gets an instance of {@link com.soffid.iam.base.service.ejb.PreferencesService}.
 	 */
 	public static com.soffid.iam.base.service.ejb.PreferencesService getPreferencesService()

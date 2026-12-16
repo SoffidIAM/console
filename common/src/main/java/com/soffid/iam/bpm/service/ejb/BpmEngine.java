@@ -314,6 +314,12 @@ public interface BpmEngine
 		final com.soffid.iam.bpm.api.ProcessDefinition def)
 	throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException, java.sql.SQLException, java.io.IOException;
 
+	java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(
+		final java.util.Date yesterdayStart, 
+		final java.util.Date yesterdayEnd, 
+		final java.util.Date threeMonthsAgoStart)
+	throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
+
 	org.jbpm.JbpmConfiguration getJBpmConfiguration()
 	throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
 

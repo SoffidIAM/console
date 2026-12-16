@@ -60,6 +60,110 @@ public abstract class TaskEntityDaoBase
 
 
 	/**
+	 * Operation countErrorTasks
+	 * @return
+	**/
+	public java.lang.Long countErrorTasks(
+)
+	
+	{
+		return countErrorTasks((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countErrorTasks(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		return countErrorTasks("select count(t.id) from com.soffid.iam.sync.model.TaskEntity as t where t.tenant.id = :tenantId and t.status = 'E'",
+			criteria);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countErrorTasks(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
+	 * Operation countPendingTasks
+	 * @return
+	**/
+	public java.lang.Long countPendingTasks(
+)
+	
+	{
+		return countPendingTasks((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countPendingTasks(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		return countPendingTasks("select count(t.id) from com.soffid.iam.sync.model.TaskEntity as t where t.tenant.id = :tenantId and t.status = 'P'",
+			criteria);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countPendingTasks(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
 	 * Operation countTasks
 	 * @return
 	**/

@@ -27,6 +27,13 @@ public interface StatsService {
 			throws com.soffid.iam.exception.InternalErrorException;
 
 	/**
+	 * Operation consolidateDailyStats
+
+	 */
+	void consolidateDailyStats()
+			throws com.soffid.iam.exception.InternalErrorException;
+
+	/**
 	 * Operation purge
 
 	 */

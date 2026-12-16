@@ -53,6 +53,58 @@ public interface ScheduledTaskEntityDao
 	public com.soffid.iam.sync.model.ScheduledTaskEntity findByStopPendding(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.Long id)
 	;
 	/**
+	 * Operation countByActive
+	 * @return
+	**/
+	public java.lang.Long countByActive()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countByActive(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
+	 * Operation countByEnabled
+	 * @return
+	**/
+	public java.lang.Long countByEnabled()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countByEnabled(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
+	 * Operation countFailedBetween
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.lang.Long countFailedBetween(
+		java.util.Date start, 
+		java.util.Date end)  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countFailedBetween(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	;
+	/**
+	 * Operation countSuccessfulBetween
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.lang.Long countSuccessfulBetween(
+		java.util.Date start, 
+		java.util.Date end)  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countSuccessfulBetween(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	;
+	/**
 	 * Operation findAllByServer
 	 * @param server
 	 * @return

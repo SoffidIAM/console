@@ -2590,6 +2590,46 @@ public abstract class BpmEngineBase
 	protected abstract java.util.Map handleGetUIClassesForTask(com.soffid.iam.bpm.api.ProcessDefinition def) throws Exception;
 
 	/**
+	 * @see com.soffid.iam.bpm.service.BpmEngine#	 * @see com.soffid.iam.bpm.service.BpmEngine#java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart)
+	 */
+	@Transactional(rollbackFor={java.lang.Exception.class})
+	public java.util.Map<java.lang.String,java.lang.Object> getWorkflowTelemetrySummary(
+		final java.util.Date yesterdayStart, 
+		final java.util.Date yesterdayEnd, 
+		final java.util.Date threeMonthsAgoStart)
+		throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException
+	{
+		if (yesterdayStart == null) {
+			throw new IllegalArgumentException("java.util.Map<java.lang.String,java.lang.Object> com.soffid.iam.bpm.service.BpmEngine.getWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart) - yesterdayStart cannot be null");
+		}
+		if (yesterdayEnd == null) {
+			throw new IllegalArgumentException("java.util.Map<java.lang.String,java.lang.Object> com.soffid.iam.bpm.service.BpmEngine.getWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart) - yesterdayEnd cannot be null");
+		}
+		if (threeMonthsAgoStart == null) {
+			throw new IllegalArgumentException("java.util.Map<java.lang.String,java.lang.Object> com.soffid.iam.bpm.service.BpmEngine.getWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart) - threeMonthsAgoStart cannot be null");
+		}
+		Object[] __r = (Object[]) java.security.AccessController.doPrivileged(new java.security.PrivilegedAction<Object>() {
+			public Object run() {
+				try {
+					return new Object[] {handleGetWorkflowTelemetrySummary(yesterdayStart, yesterdayEnd, threeMonthsAgoStart)};
+				} catch (Throwable th) {
+					return new Object[] {null,th};
+				}
+			}
+		});
+		if (__r.length == 1 ) 
+			return (java.util.Map<java.lang.String,java.lang.Object>) __r[0];
+		if (__r[1] instanceof com.soffid.iam.exception.InternalErrorException) 
+			throw (com.soffid.iam.exception.InternalErrorException) __r[1];
+		org.apache.commons.logging.LogFactory.getLog(com.soffid.iam.bpm.service.BpmEngine.class).
+			warn ("Error on BpmEngine.getWorkflowTelemetrySummary", (Throwable) __r[1]);
+		throw new com.soffid.iam.exception.InternalErrorException(
+			"Unexpected error on BpmEngine.getWorkflowTelemetrySummary", (Throwable) __r[1]);
+	}
+
+	protected abstract java.util.Map<java.lang.String,java.lang.Object> handleGetWorkflowTelemetrySummary(java.util.Date yesterdayStart, java.util.Date yesterdayEnd, java.util.Date threeMonthsAgoStart) throws Exception;
+
+	/**
 	 * @see com.soffid.iam.bpm.service.BpmEngine#	 * @see com.soffid.iam.bpm.service.BpmEngine#org.jbpm.JbpmConfiguration getJBpmConfiguration()
 	 */
 	// Trasaction attribute 

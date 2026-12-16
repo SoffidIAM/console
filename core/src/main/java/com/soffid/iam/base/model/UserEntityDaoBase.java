@@ -973,6 +973,162 @@ public abstract class UserEntityDaoBase
 		}
 	}
 	/**
+	 * Operation countByActive
+	 * @return
+	**/
+	public java.lang.Long countByActive(
+)
+	
+	{
+		return countByActive((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countByActive(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		return countByActive("select count(usuari) from com.soffid.iam.base.model.UserEntity as usuari where usuari.tenant.id = :tenantId and usuari.active = true and (usuari.deleted is null or usuari.deleted is false)",
+			criteria);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countByActive(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
+	 * Operation countByDeleted
+	 * @return
+	**/
+	public java.lang.Long countByDeleted(
+)
+	
+	{
+		return countByDeleted((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countByDeleted(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		return countByDeleted("select count(usuari) from com.soffid.iam.base.model.UserEntity as usuari where usuari.tenant.id = :tenantId and usuari.deleted = true",
+			criteria);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countByDeleted(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
+	 * Operation countByDisabled
+	 * @return
+	**/
+	public java.lang.Long countByDisabled(
+)
+	
+	{
+		return countByDisabled((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countByDisabled(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		return countByDisabled("select count(usuari) from com.soffid.iam.base.model.UserEntity as usuari where usuari.tenant.id = :tenantId and usuari.active = false and (usuari.deleted is null or usuari.deleted is false)",
+			criteria);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countByDisabled(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
 	 * Operation countByGrupPrimari
 	 * @param primaryGroupName
 	 * @return

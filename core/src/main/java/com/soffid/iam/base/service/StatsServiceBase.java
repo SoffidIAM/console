@@ -48,6 +48,22 @@ public abstract class StatsServiceBase
 		return applicationService;
 	}
 
+	private com.soffid.iam.rc.model.AuditEntityDao auditEntityDao;
+
+	/**
+	 * Sets reference to <code>auditEntityDao</code>.
+	 */
+	public void setAuditEntityDao (com.soffid.iam.rc.model.AuditEntityDao auditEntityDao) {
+		this.auditEntityDao = auditEntityDao;
+	}
+
+	/**
+	 * Gets reference to <code>auditEntityDao</code>.
+	 */
+	public com.soffid.iam.rc.model.AuditEntityDao getAuditEntityDao () {
+		return auditEntityDao;
+	}
+
 	private com.soffid.iam.base.model.AuthorizationEntityDao authorizationEntityDao;
 
 	/**
@@ -112,6 +128,38 @@ public abstract class StatsServiceBase
 		return pamSessionService;
 	}
 
+	private com.soffid.iam.sync.model.ScheduledTaskEntityDao scheduledTaskEntityDao;
+
+	/**
+	 * Sets reference to <code>scheduledTaskEntityDao</code>.
+	 */
+	public void setScheduledTaskEntityDao (com.soffid.iam.sync.model.ScheduledTaskEntityDao scheduledTaskEntityDao) {
+		this.scheduledTaskEntityDao = scheduledTaskEntityDao;
+	}
+
+	/**
+	 * Gets reference to <code>scheduledTaskEntityDao</code>.
+	 */
+	public com.soffid.iam.sync.model.ScheduledTaskEntityDao getScheduledTaskEntityDao () {
+		return scheduledTaskEntityDao;
+	}
+
+	private com.soffid.iam.sync.model.ScheduledTaskLogEntityDao scheduledTaskLogEntityDao;
+
+	/**
+	 * Sets reference to <code>scheduledTaskLogEntityDao</code>.
+	 */
+	public void setScheduledTaskLogEntityDao (com.soffid.iam.sync.model.ScheduledTaskLogEntityDao scheduledTaskLogEntityDao) {
+		this.scheduledTaskLogEntityDao = scheduledTaskLogEntityDao;
+	}
+
+	/**
+	 * Gets reference to <code>scheduledTaskLogEntityDao</code>.
+	 */
+	public com.soffid.iam.sync.model.ScheduledTaskLogEntityDao getScheduledTaskLogEntityDao () {
+		return scheduledTaskLogEntityDao;
+	}
+
 	private com.soffid.iam.base.model.StatsEntityDao statsEntityDao;
 
 	/**
@@ -126,6 +174,54 @@ public abstract class StatsServiceBase
 	 */
 	public com.soffid.iam.base.model.StatsEntityDao getStatsEntityDao () {
 		return statsEntityDao;
+	}
+
+	private com.soffid.iam.sync.service.SyncServerService syncServerService;
+
+	/**
+	 * Sets reference to <code>syncServerService</code>.
+	 */
+	public void setSyncServerService (com.soffid.iam.sync.service.SyncServerService syncServerService) {
+		this.syncServerService = syncServerService;
+	}
+
+	/**
+	 * Gets reference to <code>syncServerService</code>.
+	 */
+	public com.soffid.iam.sync.service.SyncServerService getSyncServerService () {
+		return syncServerService;
+	}
+
+	private com.soffid.iam.sync.model.TaskEntityDao taskEntityDao;
+
+	/**
+	 * Sets reference to <code>taskEntityDao</code>.
+	 */
+	public void setTaskEntityDao (com.soffid.iam.sync.model.TaskEntityDao taskEntityDao) {
+		this.taskEntityDao = taskEntityDao;
+	}
+
+	/**
+	 * Gets reference to <code>taskEntityDao</code>.
+	 */
+	public com.soffid.iam.sync.model.TaskEntityDao getTaskEntityDao () {
+		return taskEntityDao;
+	}
+
+	private com.soffid.iam.base.model.UserEntityDao userEntityDao;
+
+	/**
+	 * Sets reference to <code>userEntityDao</code>.
+	 */
+	public void setUserEntityDao (com.soffid.iam.base.model.UserEntityDao userEntityDao) {
+		this.userEntityDao = userEntityDao;
+	}
+
+	/**
+	 * Gets reference to <code>userEntityDao</code>.
+	 */
+	public com.soffid.iam.base.model.UserEntityDao getUserEntityDao () {
+		return userEntityDao;
 	}
 
 
@@ -169,6 +265,34 @@ public abstract class StatsServiceBase
 	}
 
 	protected abstract com.soffid.iam.base.api.Stats handleFindStats(java.lang.String name, java.util.Date since, java.util.Date until, int step) throws Exception;
+
+	/**
+	 * @see com.soffid.iam.base.service.StatsService#	 * @see com.soffid.iam.base.service.StatsService#void consolidateDailyStats()
+	 */
+	@Transactional(rollbackFor={java.lang.Exception.class})
+	public void consolidateDailyStats()
+		throws com.soffid.iam.exception.InternalErrorException
+	{
+		Object[] __r = (Object[]) java.security.AccessController.doPrivileged(new java.security.PrivilegedAction<Object>() {
+			public Object run() {
+				try {
+					handleConsolidateDailyStats();
+					return null;
+				} catch (Throwable th) {
+					return new Object[] {null,th};
+				}
+			}
+		});
+		if (__r == null) return;
+		if (__r[1] instanceof com.soffid.iam.exception.InternalErrorException) 
+			throw (com.soffid.iam.exception.InternalErrorException) __r[1];
+		org.apache.commons.logging.LogFactory.getLog(com.soffid.iam.base.service.StatsService.class).
+			warn ("Error on StatsService.consolidateDailyStats", (Throwable) __r[1]);
+		throw new com.soffid.iam.exception.InternalErrorException(
+			"Unexpected error on StatsService.consolidateDailyStats", (Throwable) __r[1]);
+	}
+
+	protected abstract void handleConsolidateDailyStats() throws Exception;
 
 	/**
 	 * @see com.soffid.iam.base.service.StatsService#	 * @see com.soffid.iam.base.service.StatsService#void purge()

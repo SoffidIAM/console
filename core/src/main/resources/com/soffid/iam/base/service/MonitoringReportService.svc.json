@@ -1,0 +1,9 @@
+{
+  "class": "com.soffid.iam.base.service.MonitoringReportService",
+  "methods": [
+    {"name":"buildGeminiJsonPayload", "return":"java.lang.String", "arguments":[
+    ]},
+    {"name":"getDailyMonitoringReport", "return":"java.lang.String", "arguments":[
+    ]}
+  ]
+}

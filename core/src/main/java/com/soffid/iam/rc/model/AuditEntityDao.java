@@ -25,6 +25,25 @@ public interface AuditEntityDao
 	public com.soffid.iam.rc.model.AuditEntity findById(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.Long id)
 	;
 	/**
+	 * Operation countEventsByObjectAndAction
+	 * @param object
+	 * @param action
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.lang.Long countEventsByObjectAndAction(
+		java.lang.String object, 
+		java.lang.String action, 
+		java.util.Date start, 
+		java.util.Date end)  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countEventsByObjectAndAction(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.String object, java.lang.String action, java.util.Date start, java.util.Date end)
+	;
+	/**
 	 * Operation findByIndex
 	 * @param searchIndex
 	 * @return

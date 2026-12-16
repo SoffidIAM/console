@@ -6,6 +6,8 @@
        {"name":"since","type":"java.util.Date","required": true},
        {"name":"until","type":"java.util.Date","required": true},
        {"name":"step","type":"int","required": true}    ]},
+    {"name":"consolidateDailyStats", "return":"void", "arguments":[
+    ]},
     {"name":"purge", "return":"void", "arguments":[
     ]},
     {"name":"updateStats", "return":"void", "arguments":[

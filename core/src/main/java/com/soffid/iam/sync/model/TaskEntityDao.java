@@ -12,6 +12,28 @@ public interface TaskEntityDao
 
 {
 	/**
+	 * Operation countErrorTasks
+	 * @return
+	**/
+	public java.lang.Long countErrorTasks()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countErrorTasks(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
+	 * Operation countPendingTasks
+	 * @return
+	**/
+	public java.lang.Long countPendingTasks()  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.lang.Long countPendingTasks(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	;
+	/**
 	 * Operation countTasks
 	 * @return
 	**/

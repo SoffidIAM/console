@@ -274,6 +274,69 @@ public abstract class AuditEntityDaoBase
 		}
 	}
 	/**
+	 * Operation countEventsByObjectAndAction
+	 * @param object
+	 * @param action
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.lang.Long countEventsByObjectAndAction(
+	    java.lang.String object, 
+	    java.lang.String action, 
+	    java.util.Date start, 
+	    java.util.Date end)
+	
+	{
+		return countEventsByObjectAndAction((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			, object, action, start, end);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countEventsByObjectAndAction(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.String object, java.lang.String action, java.util.Date start, java.util.Date end)
+	
+	{
+		return countEventsByObjectAndAction("select count(a.id) from com.soffid.iam.rc.model.AuditEntity as a where a.tenant.id = :tenantId and a.object = :object and a.action = :action and a.date >= :start and a.date <= :end",
+			criteria, object, action, start, end);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countEventsByObjectAndAction(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.lang.String object, java.lang.String action, java.util.Date start, java.util.Date end)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("object", object, org.hibernate.Hibernate.STRING);
+			queryObject.setParameter("action", action, org.hibernate.Hibernate.STRING);
+			queryObject.setParameter("start", start, org.hibernate.Hibernate.TIMESTAMP);
+			queryObject.setParameter("end", end, org.hibernate.Hibernate.TIMESTAMP);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
 	 * Operation findByIndex
 	 * @param searchIndex
 	 * @return

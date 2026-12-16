@@ -12,6 +12,21 @@ public interface ScheduledTaskLogEntityDao
 
 {
 	/**
+	 * Operation getDailyTaskSummary
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary> getDailyTaskSummary(
+		java.util.Date start, 
+		java.util.Date end)  ;
+
+	/**
+	 * CriteriaSearchConfiguration finder
+	 */
+	public java.util.List<com.soffid.iam.sync.api.TaskExecutionSummary> getDailyTaskSummary(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	;
+	/**
 	 *  Copy data to {@link com.soffid.iam.sync.api.ScheduledTaskLog} object 
 	 */
 	public void toScheduledTaskLog(com.soffid.iam.sync.model.ScheduledTaskLogEntity source, com.soffid.iam.sync.api.ScheduledTaskLog target) ;

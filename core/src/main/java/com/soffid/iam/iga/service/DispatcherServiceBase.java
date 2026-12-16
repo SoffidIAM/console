@@ -820,7 +820,7 @@ public abstract class DispatcherServiceBase
 	protected abstract boolean handleIsUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user) throws Exception;
 
 	/**
-	 * @see com.soffid.iam.iga.service.DispatcherService#	 * @see com.soffid.iam.iga.service.DispatcherService#boolean isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions)
+	 * @see com.soffid.iam.iga.service.DispatcherService#	 * @see com.soffid.iam.iga.service.DispatcherService#boolean isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, java.util.List<java.lang.Long> enabledAccountIds)
 	 */
 	// Trasaction attribute 
 	@Transactional(isolation=org.springframework.transaction.annotation.Isolation.DEFAULT,
@@ -829,25 +829,23 @@ public abstract class DispatcherServiceBase
 	public boolean isUserAllowed(
 		final com.soffid.iam.iga.api.System dispatcher, 
 		final java.lang.String user, 
-		final java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions)
+		final java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, 
+		final java.util.List<java.lang.Long> enabledAccountIds)
 		throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException
 	{
 		if (dispatcher == null) {
-			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions) - dispatcher cannot be null");
+			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, java.util.List<java.lang.Long> enabledAccountIds) - dispatcher cannot be null");
 		}
 		if (dispatcher.getName() == null || dispatcher.getName().trim().length() == 0) {
-			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions) - dispatcher.name cannot be null");
+			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, java.util.List<java.lang.Long> enabledAccountIds) - dispatcher.name cannot be null");
 		}
 		if (user == null || user.trim().length() == 0) {
-			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions) - user cannot be null");
-		}
-		if (permissions == null ) {
-			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions) - permissions cannot be empty");
+			throw new IllegalArgumentException("boolean com.soffid.iam.iga.service.DispatcherService.isUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, java.util.List<java.lang.Long> enabledAccountIds) - user cannot be null");
 		}
 		Object[] __r = (Object[]) java.security.AccessController.doPrivileged(new java.security.PrivilegedAction<Object>() {
 			public Object run() {
 				try {
-					return new Object[] {handleIsUserAllowed(dispatcher, user, permissions)};
+					return new Object[] {handleIsUserAllowed(dispatcher, user, permissions, enabledAccountIds)};
 				} catch (Throwable th) {
 					return new Object[] {null,th};
 				}
@@ -863,7 +861,7 @@ public abstract class DispatcherServiceBase
 			"Unexpected error on DispatcherService.isUserAllowed", (Throwable) __r[1]);
 	}
 
-	protected abstract boolean handleIsUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions) throws Exception;
+	protected abstract boolean handleIsUserAllowed(com.soffid.iam.iga.api.System dispatcher, java.lang.String user, java.util.Collection<com.soffid.iam.iga.api.RoleGrant> permissions, java.util.List<java.lang.Long> enabledAccountIds) throws Exception;
 
 	/**
 	 * @see com.soffid.iam.iga.service.DispatcherService#	 * @see com.soffid.iam.iga.service.DispatcherService#com.soffid.iam.base.api.AsyncProcessTracker applyConfigurationAsync(com.soffid.iam.iga.api.System dispatcher)

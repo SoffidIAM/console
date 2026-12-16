@@ -61,6 +61,10 @@
 		<jndi name="soffid.ejb.com.soffid.iam.base.service.LicenseService"/>
 	</ejb-deployment>
 
+	<ejb-deployment ejb-name="MonitoringReportService">
+		<jndi name="soffid.ejb.com.soffid.iam.base.service.MonitoringReportService"/>
+	</ejb-deployment>
+
 	<ejb-deployment ejb-name="PreferencesService">
 		<jndi name="soffid.ejb.com.soffid.iam.base.service.PreferencesService"/>
 	</ejb-deployment>

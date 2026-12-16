@@ -577,6 +577,117 @@ public abstract class AccountEntityDaoBase
 		}
 	}
 	/**
+	 * Operation countAccountsCreatedBetween
+	 * @param start
+	 * @param end
+	 * @return
+	**/
+	public java.lang.Long countAccountsCreatedBetween(
+	    java.util.Date start, 
+	    java.util.Date end)
+	
+	{
+		return countAccountsCreatedBetween((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			, start, end);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countAccountsCreatedBetween(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	
+	{
+		return countAccountsCreatedBetween("select count(a) from com.soffid.iam.base.model.AccountEntity a where a.system.tenant.id = :tenantId and a.created >= :start and a.created <= :end",
+			criteria, start, end);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countAccountsCreatedBetween(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date start, java.util.Date end)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("start", start, org.hibernate.Hibernate.TIMESTAMP);
+			queryObject.setParameter("end", end, org.hibernate.Hibernate.TIMESTAMP);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
+	 * Operation countAccountsWithExpiredPassword
+	 * @param date
+	 * @return
+	**/
+	public java.lang.Long countAccountsWithExpiredPassword(
+	    java.util.Date date)
+	
+	{
+		return countAccountsWithExpiredPassword((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			, date);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.lang.Long countAccountsWithExpiredPassword(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date date)
+	
+	{
+		return countAccountsWithExpiredPassword("select count(a) from com.soffid.iam.base.model.AccountEntity a where a.system.tenant.id = :tenantId and a.passwordExpiration <= :date",
+			criteria, date);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.lang.Long countAccountsWithExpiredPassword(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria, java.util.Date date)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("date", date, org.hibernate.Hibernate.TIMESTAMP);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.Set results = new java.util.LinkedHashSet(queryObject.list());
+			java.lang.Long result = null;
+			if (results.size() > 1) {
+				throw new org.springframework.dao.InvalidDataAccessResourceUsageException(
+					"More than one instance of 'java.lang.Long' was found when executing query --> '" + queryString + "'");
+			}
+			else if (results.size() == 1)
+			{
+				result = (java.lang.Long) results.iterator().next();
+			}
+			return result;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
 	 * Operation getHPAccounts
 	 * @return
 	**/
@@ -874,6 +985,49 @@ public abstract class AccountEntityDaoBase
 			}
 			java.util.List results = queryObject.list();
 			return (java.util.Collection<com.soffid.iam.base.model.AccountEntity>) results;
+		}
+		catch (org.hibernate.HibernateException ex) 
+		{
+			throw super.convertHibernateAccessException(ex);
+		}
+	}
+	/**
+	 * Operation countAccountsByStatus
+	 * @return
+	**/
+	public java.util.List<java.lang.Object[]> countAccountsByStatus(
+)
+	
+	{
+		return countAccountsByStatus((com.soffid.iam.model.criteria.CriteriaSearchConfiguration) null			);
+	}
+	/**
+	 * CriteriaSearchConfiguration implementation
+	 */
+	public java.util.List<java.lang.Object[]> countAccountsByStatus(final com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		return countAccountsByStatus("select a.status, count(a.id) from com.soffid.iam.base.model.AccountEntity as a where a.system.tenant.id = :tenantId group by a.status",
+			criteria);
+	}
+	/**
+	 * Internal implementation
+	 */
+	public java.util.List<java.lang.Object[]> countAccountsByStatus(final java.lang.String queryString, com.soffid.iam.model.criteria.CriteriaSearchConfiguration criteria)
+	
+	{
+		try
+		{
+			org.hibernate.Query queryObject = super.getSession(false).createQuery(queryString);
+			queryObject.setParameter("tenantId", com.soffid.iam.utils.Security.getCurrentTenantId());
+			if (criteria != null && criteria.getMaximumResultSize () != null) {
+				queryObject.setMaxResults (criteria.getMaximumResultSize ().intValue()); 
+			}
+			if (criteria != null && criteria.getFirstResult () != null) {
+				queryObject.setFirstResult (criteria.getFirstResult().intValue()); 
+			}
+			java.util.List results = queryObject.list();
+			return (java.util.List<java.lang.Object[]>) results;
 		}
 		catch (org.hibernate.HibernateException ex) 
 		{

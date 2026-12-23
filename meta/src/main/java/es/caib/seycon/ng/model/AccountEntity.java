@@ -188,10 +188,10 @@ public abstract class AccountEntity {
 
 	@Operation(translated = "findByUserAndSystem")
 	@DaoFinder("select acc\n"
-			+ "from   com.soffid.iam.model.AccountEntity acc\n"
-			+ "left join     acc.users as users\n"
-			+ "left join     users.user as user\n"
-			+ "left join     acc.system as dispatcher\n"
+			+ "from com.soffid.iam.model.UserEntity user "
+			+ "left join user.accounts as userAccount "
+			+ "left join userAccount.account as acc "
+			+ "left join acc.system as dispatcher "
 			+ "where acc.type='U' and user.userName = :user and dispatcher.name = :dispatcher "
 			+ "and dispatcher.tenant.id = :tenantId "
 			+ "order by user.userName, acc.name")

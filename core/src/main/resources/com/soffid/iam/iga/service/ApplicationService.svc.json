@@ -33,6 +33,9 @@
        {"name":"nomRol","type":"java.lang.String","required": true},
        {"name":"codiAplicacio","type":"java.lang.String","required": true},
        {"name":"codiDispatcher","type":"java.lang.String","required": true}    ]},
+    {"name":"findRoleByExternalId", "return":"com.soffid.iam.iga.api.Role", "arguments":[
+       {"name":"externalId","type":"java.lang.String","required": true},
+       {"name":"system","type":"java.lang.String","required": true}    ]},
     {"name":"findRoleByNameAndSystem", "return":"com.soffid.iam.iga.api.Role", "arguments":[
        {"name":"name","type":"java.lang.String","required": true},
        {"name":"system","type":"java.lang.String","required": true}    ]},

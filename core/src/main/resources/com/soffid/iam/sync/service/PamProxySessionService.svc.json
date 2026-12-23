@@ -1,6 +1,8 @@
 {
   "class": "com.soffid.iam.sync.service.PamProxySessionService",
   "methods": [
+    {"name":"isPasswordAvailable", "return":"boolean", "arguments":[
+       {"name":"account","type":"com.soffid.iam.base.api.Account","required": true}    ]},
     {"name":"validatePin", "return":"boolean", "arguments":[
        {"name":"challenge","type":"com.soffid.iam.am.api.OtpChallengeProxy","required": true},
        {"name":"value","type":"java.lang.String","required": true}    ]},
@@ -12,6 +14,10 @@
     {"name":"validatePassword", "return":"com.soffid.iam.am.api.PasswordValidation", "arguments":[
        {"name":"user","type":"java.lang.String","required": true},
        {"name":"password","type":"com.soffid.iam.am.api.Password","required": true}    ]},
+    {"name":"findAccount", "return":"com.soffid.iam.base.api.Account", "arguments":[
+       {"name":"userName","type":"java.lang.String","required": true},
+       {"name":"accountName","type":"java.lang.String","required": true},
+       {"name":"system","type":"java.lang.String","required": true}    ]},
     {"name":"startWorkflow", "return":"com.soffid.iam.bpm.api.ProcessInstance", "arguments":[
        {"name":"workflow","type":"java.lang.String","required": true},
        {"name":"userName","type":"java.lang.String","required": true},
@@ -25,6 +31,14 @@
        {"name":"type","type":"com.soffid.iam.am.api.SessionType","required":false},
        {"name":"info","type":"java.lang.String","required":false},
        {"name":"obligations","type":"java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.String>>","required":false}    ]},
+    {"name":"openSession", "return":"com.soffid.iam.pam.api.NewPamSession", "arguments":[
+       {"name":"userName","type":"java.lang.String","required": true},
+       {"name":"account","type":"com.soffid.iam.base.api.Account","required": true},
+       {"name":"sourceIp","type":"java.lang.String","required":false},
+       {"name":"type","type":"com.soffid.iam.am.api.SessionType","required":false},
+       {"name":"info","type":"java.lang.String","required":false},
+       {"name":"obligations","type":"java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.String>>","required":false},
+       {"name":"password","type":"com.soffid.iam.am.api.Password","required":false}    ]},
     {"name":"findAccounts", "return":"java.util.List<com.soffid.iam.base.api.Account>", "arguments":[
        {"name":"userName","type":"java.lang.String","required": true},
        {"name":"url","type":"java.lang.String","required": true},

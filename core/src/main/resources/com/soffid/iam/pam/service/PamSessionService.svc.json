@@ -12,6 +12,13 @@
        {"name":"sourceIp","type":"java.lang.String","required":false},
        {"name":"type","type":"com.soffid.iam.am.api.SessionType","required":false},
        {"name":"info","type":"java.lang.String","required":false}    ]},
+    {"name":"createCustomJumpServerSession", "comments":"Creates a jump server session and returns the session URL. Internal method for SSH and RDP proxies", "return":"com.soffid.iam.pam.api.NewPamSession", "arguments":[
+       {"name":"account","type":"com.soffid.iam.base.api.Account","required": true},
+       {"name":"sourceIp","type":"java.lang.String","required":false},
+       {"name":"type","type":"com.soffid.iam.am.api.SessionType","required":false},
+       {"name":"targetUrl","type":"java.lang.String","required":false},
+       {"name":"user","type":"java.lang.String","required":false},
+       {"name":"password","type":"com.soffid.iam.am.api.Password","required": true}    ]},
     {"name":"createJumpServerSession", "comments":"Creates a jump server session and returns the session URL", "return":"com.soffid.iam.pam.api.NewPamSession", "arguments":[
        {"name":"account","type":"com.soffid.iam.base.api.Account","required": true}    ]},
     {"name":"createJumpServerSession", "comments":"Creates a jump server session and returns the session URL", "return":"com.soffid.iam.pam.api.NewPamSession", "arguments":[

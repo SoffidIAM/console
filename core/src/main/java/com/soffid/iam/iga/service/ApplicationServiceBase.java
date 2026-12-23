@@ -1108,6 +1108,45 @@ public abstract class ApplicationServiceBase
 	protected abstract com.soffid.iam.iga.api.Role handleFindRoleByRoleNameAndApplicationNameAndDispatcherName(java.lang.String nomRol, java.lang.String codiAplicacio, java.lang.String codiDispatcher) throws Exception;
 
 	/**
+	 * @see com.soffid.iam.iga.service.ApplicationService#	 * @see com.soffid.iam.iga.service.ApplicationService#com.soffid.iam.iga.api.Role findRoleByExternalId(java.lang.String externalId, java.lang.String system)
+	 */
+	// Trasaction attribute 
+	@Transactional(isolation=org.springframework.transaction.annotation.Isolation.DEFAULT,
+		propagation=org.springframework.transaction.annotation.Propagation.REQUIRED, 
+		rollbackFor={java.lang.Exception.class})
+	public com.soffid.iam.iga.api.Role findRoleByExternalId(
+		final java.lang.String externalId, 
+		final java.lang.String system)
+		throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException
+	{
+		if (externalId == null || externalId.trim().length() == 0) {
+			throw new IllegalArgumentException("com.soffid.iam.iga.api.Role com.soffid.iam.iga.service.ApplicationService.findRoleByExternalId(java.lang.String externalId, java.lang.String system) - externalId cannot be null");
+		}
+		if (system == null || system.trim().length() == 0) {
+			throw new IllegalArgumentException("com.soffid.iam.iga.api.Role com.soffid.iam.iga.service.ApplicationService.findRoleByExternalId(java.lang.String externalId, java.lang.String system) - system cannot be null");
+		}
+		Object[] __r = (Object[]) java.security.AccessController.doPrivileged(new java.security.PrivilegedAction<Object>() {
+			public Object run() {
+				try {
+					return new Object[] {handleFindRoleByExternalId(externalId, system)};
+				} catch (Throwable th) {
+					return new Object[] {null,th};
+				}
+			}
+		});
+		if (__r.length == 1 ) 
+			return (com.soffid.iam.iga.api.Role) __r[0];
+		if (__r[1] instanceof com.soffid.iam.exception.InternalErrorException) 
+			throw (com.soffid.iam.exception.InternalErrorException) __r[1];
+		org.apache.commons.logging.LogFactory.getLog(com.soffid.iam.iga.service.ApplicationService.class).
+			warn ("Error on ApplicationService.findRoleByExternalId", (Throwable) __r[1]);
+		throw new com.soffid.iam.exception.InternalErrorException(
+			"Unexpected error on ApplicationService.findRoleByExternalId", (Throwable) __r[1]);
+	}
+
+	protected abstract com.soffid.iam.iga.api.Role handleFindRoleByExternalId(java.lang.String externalId, java.lang.String system) throws Exception;
+
+	/**
 	 * @see com.soffid.iam.iga.service.ApplicationService#	 * @see com.soffid.iam.iga.service.ApplicationService#com.soffid.iam.iga.api.Role findRoleByNameAndSystem(java.lang.String name, java.lang.String system)
 	 */
 	// Trasaction attribute 

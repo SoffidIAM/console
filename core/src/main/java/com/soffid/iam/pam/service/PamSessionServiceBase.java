@@ -418,6 +418,61 @@ public abstract class PamSessionServiceBase
 	protected abstract com.soffid.iam.pam.api.NewPamSession handleCreateCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String info) throws Exception;
 
 	/**
+	 * @see com.soffid.iam.pam.service.PamSessionService#	 * @see com.soffid.iam.pam.service.PamSessionService#com.soffid.iam.pam.api.NewPamSession createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password)
+	 */
+	@Transactional(rollbackFor={java.lang.Exception.class})
+	public com.soffid.iam.pam.api.NewPamSession createCustomJumpServerSession(
+		final com.soffid.iam.base.api.Account account, 
+		final java.lang.String sourceIp, 
+		final com.soffid.iam.am.api.SessionType type, 
+		final java.lang.String targetUrl, 
+		final java.lang.String user, 
+		final com.soffid.iam.am.api.Password password)
+		throws com.soffid.iam.exception.InternalErrorException
+	{
+		if (account == null) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - account cannot be null");
+		}
+		if (account.getSystem() == null || account.getSystem().trim().length() == 0) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - account.system cannot be null");
+		}
+		if (account.getName() == null || account.getName().trim().length() == 0) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - account.name cannot be null");
+		}
+		if (account.getKey() == null || account.getKey().trim().length() == 0) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - account.key cannot be null");
+		}
+		if (account.getType() == null ) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - account.type cannot be null");
+		}
+		if (account.getPasswordPolicy() == null || account.getPasswordPolicy().trim().length() == 0) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - account.passwordPolicy cannot be null");
+		}
+		if (password == null) {
+			throw new IllegalArgumentException("com.soffid.iam.pam.api.NewPamSession com.soffid.iam.pam.service.PamSessionService.createCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) - password cannot be null");
+		}
+		Object[] __r = (Object[]) java.security.AccessController.doPrivileged(new java.security.PrivilegedAction<Object>() {
+			public Object run() {
+				try {
+					return new Object[] {handleCreateCustomJumpServerSession(account, sourceIp, type, targetUrl, user, password)};
+				} catch (Throwable th) {
+					return new Object[] {null,th};
+				}
+			}
+		});
+		if (__r.length == 1 ) 
+			return (com.soffid.iam.pam.api.NewPamSession) __r[0];
+		if (__r[1] instanceof com.soffid.iam.exception.InternalErrorException) 
+			throw (com.soffid.iam.exception.InternalErrorException) __r[1];
+		org.apache.commons.logging.LogFactory.getLog(com.soffid.iam.pam.service.PamSessionService.class).
+			warn ("Error on PamSessionService.createCustomJumpServerSession", (Throwable) __r[1]);
+		throw new com.soffid.iam.exception.InternalErrorException(
+			"Unexpected error on PamSessionService.createCustomJumpServerSession", (Throwable) __r[1]);
+	}
+
+	protected abstract com.soffid.iam.pam.api.NewPamSession handleCreateCustomJumpServerSession(com.soffid.iam.base.api.Account account, java.lang.String sourceIp, com.soffid.iam.am.api.SessionType type, java.lang.String targetUrl, java.lang.String user, com.soffid.iam.am.api.Password password) throws Exception;
+
+	/**
 	 * @see com.soffid.iam.pam.service.PamSessionService#	 * @see com.soffid.iam.pam.service.PamSessionService#com.soffid.iam.pam.api.NewPamSession createJumpServerSession(com.soffid.iam.base.api.Account account)
 	 */
 	@Transactional(rollbackFor={java.lang.Exception.class})

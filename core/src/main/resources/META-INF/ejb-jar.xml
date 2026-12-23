@@ -6745,6 +6745,21 @@
 		</method-permission>
 
 		<method-permission>
+			<description><![CDATA[com.soffid.iam.iga.api.Role findRoleByExternalId(java.lang.String externalId, java.lang.String system) security constraint]]></description>
+			<role-name>*</role-name>
+			<method>
+				<description><![CDATA[]]></description>
+				<ejb-name>ApplicationService</ejb-name>
+				<method-intf>Local</method-intf>
+				<method-name>findRoleByExternalId</method-name>
+				<method-params>
+					<method-param>java.lang.String</method-param>
+					<method-param>java.lang.String</method-param>
+				</method-params>
+			</method>
+		</method-permission>
+
+		<method-permission>
 			<description><![CDATA[com.soffid.iam.iga.api.Role findRoleByNameAndSystem(java.lang.String name, java.lang.String system) security constraint]]></description>
 			<role-name>*</role-name>
 			<method>
@@ -19366,6 +19381,18 @@
 		<container-transaction>
 			<method>
 				<ejb-name>ApplicationService</ejb-name>
+				<method-name>findRoleByExternalId</method-name>
+				<method-params>
+					<method-param>java.lang.String</method-param>
+					<method-param>java.lang.String</method-param>
+				</method-params>
+			</method>
+			<trans-attribute>Supports</trans-attribute>
+		</container-transaction>
+
+		<container-transaction>
+			<method>
+				<ejb-name>ApplicationService</ejb-name>
 				<method-name>findRoleByNameAndSystem</method-name>
 				<method-params>
 					<method-param>java.lang.String</method-param>
@@ -24517,6 +24544,22 @@
 					<method-param>java.lang.String</method-param>
 					<method-param>com.soffid.iam.am.api.MetaSessionType</method-param>
 					<method-param>java.lang.String</method-param>
+				</method-params>
+			</method>
+			<trans-attribute>Supports</trans-attribute>
+		</container-transaction>
+
+		<container-transaction>
+			<method>
+				<ejb-name>PamSessionService</ejb-name>
+				<method-name>createCustomJumpServerSession</method-name>
+				<method-params>
+					<method-param>com.soffid.iam.base.api.MetaAccount</method-param>
+					<method-param>java.lang.String</method-param>
+					<method-param>com.soffid.iam.am.api.MetaSessionType</method-param>
+					<method-param>java.lang.String</method-param>
+					<method-param>java.lang.String</method-param>
+					<method-param>com.soffid.iam.am.api.MetaPassword</method-param>
 				</method-params>
 			</method>
 			<trans-attribute>Supports</trans-attribute>

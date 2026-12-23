@@ -67,6 +67,11 @@ public interface ApplicationService
 		final java.lang.String codiDispatcher)
 	throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
 
+	com.soffid.iam.iga.api.Role findRoleByExternalId(
+		final java.lang.String externalId, 
+		final java.lang.String system)
+	throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
+
 	com.soffid.iam.iga.api.Role findRoleByNameAndSystem(
 		final java.lang.String name, 
 		final java.lang.String system)

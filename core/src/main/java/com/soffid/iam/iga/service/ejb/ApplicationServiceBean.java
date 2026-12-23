@@ -374,6 +374,34 @@ public class ApplicationServiceBean extends org.springframework.ejb.support.Abst
 		}
 	}
 	/**
+	 * @see com.soffid.iam.iga.service.ApplicationService#com.soffid.iam.iga.api.Role findRoleByExternalId(java.lang.String externalId, java.lang.String system)
+	 */
+	@jakarta.annotation.security.PermitAll
+	public com.soffid.iam.iga.api.Role findRoleByExternalId(
+		final java.lang.String externalId, 
+		final java.lang.String system)
+		throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException
+	{
+		com.soffid.iam.PrincipalStore.set(super.getSessionContext().getCallerPrincipal());
+		if (! com.soffid.iam.utils.Security.isUserInRole("application:query"))
+			throw new SecurityException("Unable to execute ApplicationService.findRoleByExternalId. Required roles: [application:query]");
+		try
+		{
+			return this.applicationService.findRoleByExternalId(externalId, system); 
+		}
+		catch (Exception exception)
+		{
+			final Throwable cause = getRootCause(exception);
+			if (cause instanceof com.soffid.iam.exception.InternalErrorException)
+				throw (com.soffid.iam.exception.InternalErrorException) cause;
+			if (cause instanceof com.soffid.iam.exception.InternalErrorException)
+				throw (com.soffid.iam.exception.InternalErrorException) cause;
+			if (exception instanceof RuntimeException)
+				throw (RuntimeException)exception;
+			throw new jakarta.ejb.EJBException (exception);
+		}
+	}
+	/**
 	 * @see com.soffid.iam.iga.service.ApplicationService#com.soffid.iam.iga.api.Role findRoleByNameAndSystem(java.lang.String name, java.lang.String system)
 	 */
 	@jakarta.annotation.security.PermitAll

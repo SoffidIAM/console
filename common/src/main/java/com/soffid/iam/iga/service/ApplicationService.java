@@ -165,6 +165,18 @@ public interface ApplicationService {
 			throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
 
 	/**
+	 * Operation findRoleByExternalId
+
+	 * @param externalId 
+	 * @param system 
+	 * @return 
+	 */
+	com.soffid.iam.iga.api.Role findRoleByExternalId(
+		final java.lang.String externalId, 
+		final java.lang.String system)
+			throws com.soffid.iam.exception.InternalErrorException, com.soffid.iam.exception.InternalErrorException;
+
+	/**
 	 * Operation findRoleByNameAndSystem
 
 	 * @param name 

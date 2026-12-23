@@ -59,6 +59,27 @@ public interface PamSessionService {
 			throws com.soffid.iam.exception.InternalErrorException;
 
 	/**
+	 * Operation createCustomJumpServerSession
+	 * Creates a jump server session and returns the session URL. Internal method for SSH and RDP proxies
+
+	 * @param account 
+	 * @param sourceIp 
+	 * @param type 
+	 * @param targetUrl 
+	 * @param user 
+	 * @param password 
+	 * @return 
+	 */
+	com.soffid.iam.pam.api.NewPamSession createCustomJumpServerSession(
+		final com.soffid.iam.base.api.Account account, 
+		final java.lang.String sourceIp, 
+		final com.soffid.iam.am.api.SessionType type, 
+		final java.lang.String targetUrl, 
+		final java.lang.String user, 
+		final com.soffid.iam.am.api.Password password)
+			throws com.soffid.iam.exception.InternalErrorException;
+
+	/**
 	 * Operation createJumpServerSession
 	 * Creates a jump server session and returns the session URL
 

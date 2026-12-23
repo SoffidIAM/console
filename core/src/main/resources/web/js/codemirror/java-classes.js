@@ -2870,6 +2870,7 @@ CodeMirrorJavaTypes["com.soffid.iam.iga.service.ApplicationService"]={
 	"denyRoleDefinition":"com.soffid.iam.iga.api.Role",
 	"findRoleById":"com.soffid.iam.iga.api.Role",
 	"findRoleByRoleNameAndApplicationNameAndDispatcherName":"com.soffid.iam.iga.api.Role",
+	"findRoleByExternalId":"com.soffid.iam.iga.api.Role",
 	"findRoleByNameAndSystem":"com.soffid.iam.iga.api.Role",
 	"findRoleByShortName":"com.soffid.iam.iga.api.Role",
 	"update":"com.soffid.iam.iga.api.Role",
@@ -4181,10 +4182,12 @@ CodeMirrorJavaTypes["com.soffid.iam.sync.service.LogonService"]={
 	"registerChallenge":"void"
 };
 CodeMirrorJavaTypes["com.soffid.iam.sync.service.PamProxySessionService"]={
+	"isPasswordAvailable":"boolean",
 	"validatePin":"boolean",
 	"validateSshKey":"boolean",
 	"generateOtp":"com.soffid.iam.am.api.OtpChallengeProxy",
 	"validatePassword":"com.soffid.iam.am.api.PasswordValidation",
+	"findAccount":"com.soffid.iam.base.api.Account",
 	"startWorkflow":"com.soffid.iam.bpm.api.ProcessInstance",
 	"openSession":"com.soffid.iam.pam.api.NewPamSession",
 	"findAccounts":"java.util.List<com.soffid.iam.base.api.Account>",

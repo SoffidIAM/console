@@ -13,6 +13,16 @@ public interface PamProxySessionService {
 	public final static String SERVICE_NAME = "com.soffid.iam.sync.service.PamProxySessionService";
 
 	/**
+	 * Operation isPasswordAvailable
+
+	 * @param account 
+	 * @return 
+	 */
+	boolean isPasswordAvailable(
+		final com.soffid.iam.base.api.Account account)
+			throws com.soffid.iam.exception.InternalErrorException;
+
+	/**
 	 * Operation validatePin
 
 	 * @param challenge 
@@ -60,6 +70,20 @@ public interface PamProxySessionService {
 			throws com.soffid.iam.exception.InternalErrorException;
 
 	/**
+	 * Operation findAccount
+
+	 * @param userName 
+	 * @param accountName 
+	 * @param system 
+	 * @return 
+	 */
+	com.soffid.iam.base.api.Account findAccount(
+		final java.lang.String userName, 
+		final java.lang.String accountName, 
+		final java.lang.String system)
+			throws com.soffid.iam.exception.InternalErrorException;
+
+	/**
 	 * Operation startWorkflow
 
 	 * @param workflow 
@@ -95,6 +119,28 @@ public interface PamProxySessionService {
 		final com.soffid.iam.am.api.SessionType type, 
 		final java.lang.String info, 
 		final java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.String>> obligations)
+			throws com.soffid.iam.exception.InternalErrorException;
+
+	/**
+	 * Operation openSession
+
+	 * @param userName 
+	 * @param account 
+	 * @param sourceIp 
+	 * @param type 
+	 * @param info 
+	 * @param obligations 
+	 * @param password 
+	 * @return 
+	 */
+	com.soffid.iam.pam.api.NewPamSession openSession(
+		final java.lang.String userName, 
+		final com.soffid.iam.base.api.Account account, 
+		final java.lang.String sourceIp, 
+		final com.soffid.iam.am.api.SessionType type, 
+		final java.lang.String info, 
+		final java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.String>> obligations, 
+		final com.soffid.iam.am.api.Password password)
 			throws com.soffid.iam.exception.InternalErrorException;
 
 	/**
